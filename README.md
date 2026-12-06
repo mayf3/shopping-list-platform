@@ -17,6 +17,11 @@
 ## Quick Start
 
 ```bash
+# 首次配置
+cp -n .env.example .env
+# 编辑 .env，分别填写 JWT_SECRET、ADMIN_PASSWORD、FAMILY_PASSWORD。
+# JWT_SECRET 可用 openssl rand -hex 32 生成。两个账号使用不同的密码。
+
 # 安装依赖
 npm install
 
@@ -30,10 +35,7 @@ npm run build
 docker-compose up -d
 ```
 
-默认账号通过环境变量配置，未设置时会初始化：
-
-- 管理员：`admin` / `admin123`
-- 家庭用户：`family` / `family123`
+首次启动时，服务用环境变量中的用户名和密码创建缺少的账户。要轮换已存在账户的密码，请同步更新数据库中的账号凭据。修改 .env 只影响后续初始化。生产部署同样需要设置以上三个变量。
 
 ## 部署环境
 

@@ -10,11 +10,11 @@ services:
       PORT: 3001
       NODE_OPTIONS: --max-old-space-size=384
       DATABASE_PATH: /data/shopping-list.db
-      JWT_SECRET: ${JWT_SECRET:-replace-with-a-long-random-secret}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env or the environment}
       DEFAULT_MONTHLY_BUDGET: ${DEFAULT_MONTHLY_BUDGET:-3000}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env or the environment}
       FAMILY_USERNAME: ${FAMILY_USERNAME:-family}
-      FAMILY_PASSWORD: ${FAMILY_PASSWORD:-family123}
+      FAMILY_PASSWORD: ${FAMILY_PASSWORD:?Set FAMILY_PASSWORD in .env or the environment}
     volumes:
       - ./data:/data
