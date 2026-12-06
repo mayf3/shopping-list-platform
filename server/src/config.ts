@@ -16,18 +16,26 @@ const resolveFromRoot = (value: string) => {
   return path.resolve(projectRoot, value);
 };
 
+function requiredSecret(name: 'JWT_SECRET' | 'ADMIN_PASSWORD' | 'FAMILY_PASSWORD'): string {
+  const value = process.env[name];
+  if (!value || !value.trim()) {
+    throw new Error(name + ' must be set in the environment or .env');
+  }
+  return value;
+}
+
 export const config = {
   projectRoot,
   port: Number(process.env.PORT ?? 3001),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  jwtSecret: process.env.JWT_SECRET ?? '[credential removed]',
+  jwtSecret: requiredSecret('JWT_SECRET'),
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
   databasePath: resolveFromRoot(process.env.DATABASE_PATH ?? './data/shopping-list.db'),
   defaultMonthlyBudget: Number(process.env.DEFAULT_MONTHLY_BUDGET ?? 3000),
   adminUsername: process.env.ADMIN_USERNAME ?? 'admin',
-  adminPassword: process.env.ADMIN_PASSWORD ?? '[credential removed]',
+  adminPassword: requiredSecret('ADMIN_PASSWORD'),
   familyUsername: process.env.FAMILY_USERNAME ?? 'family',
-  familyPassword: process.env.FAMILY_PASSWORD ?? '[credential removed]',
+  familyPassword: requiredSecret('FAMILY_PASSWORD'),
   staticRoot: path.join(projectRoot, 'web', 'dist')
 };
 
